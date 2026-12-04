@@ -5,36 +5,37 @@ import { CartProvider } from '@/components/cart/CartProvider';
 export const metadata: Metadata = {
   metadataBase: new URL('https://mekan76.com'),
   title: {
-    default: 'MEKAN 76 KAFE NARGILE — Luxury Turkish Lounge & Restaurant',
+    default: 'MEKAN 76 KAFE NARGILE — İstanbul’un Nargile ve Kafe Salonu',
     template: '%s · MEKAN 76 KAFE NARGILE',
   },
   description:
-    'MEKAN 76 KAFE NARGILE is a luxury Turkish kafe and nargile lounge in İstanbul — charcoal grill, hand-poured coffee, signature cocktails and slow-burning shisha beneath amber light.',
+    'MEKAN 76 KAFE NARGILE, İstanbul’da bir nargile ve kafe salonu — közde ızgara, elde demlenen kahve, imza kokteyller ve kehribar ışık altında ağır ağır tüten nargile.',
   keywords: [
     'MEKAN 76',
     'KAFE NARGILE',
-    'Turkish restaurant',
-    'hookah lounge',
     'nargile',
-    'İstanbul lounge',
-    'luxury restaurant',
-    'shisha',
+    'nargile salonu',
+    'İstanbul nargile',
+    'Türk mutfağı',
+    'kafe',
+    'İstanbul kafe',
+    'kokteyl',
   ],
   applicationName: 'MEKAN 76 KAFE NARGILE',
   authors: [{ name: 'MEKAN 76 KAFE NARGILE' }],
   openGraph: {
     type: 'website',
     siteName: 'MEKAN 76 KAFE NARGILE',
-    title: 'MEKAN 76 KAFE NARGILE — Luxury Turkish Lounge & Restaurant',
+    title: 'MEKAN 76 KAFE NARGILE — İstanbul’un Nargile ve Kafe Salonu',
     description:
-      'Charcoal-kissed flavours, hand-poured coffee and slow-burning shisha — an İstanbul-inspired lounge since 1976.',
-    locale: 'en_GB',
+      'Köz ateşinde lezzetler, elde demlenen kahve ve ağır ağır tüten nargile — 1976’dan beri İstanbul esintili bir salon.',
+    locale: 'tr_TR',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'MEKAN 76 KAFE NARGILE',
     description:
-      'Charcoal-kissed flavours, hand-poured coffee and slow-burning shisha — an İstanbul-inspired lounge since 1976.',
+      'Köz ateşinde lezzetler, elde demlenen kahve ve ağır ağır tüten nargile — 1976’dan beri İstanbul esintili bir salon.',
   },
   robots: { index: true, follow: true },
 };
@@ -43,7 +44,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
   name: 'MEKAN 76 KAFE NARGILE',
-  servesCuisine: ['Turkish', 'Mediterranean', 'Middle Eastern'],
+  servesCuisine: ['Türk', 'Akdeniz', 'Orta Doğu'],
   priceRange: '₺₺₺',
   address: {
     '@type': 'PostalAddress',
@@ -59,7 +60,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

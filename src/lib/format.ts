@@ -1,13 +1,13 @@
 export function formatPrice(value: string | number) {
   const n = typeof value === 'string' ? Number(value) : value;
   if (!Number.isFinite(n)) return '₺ 0';
-  return `₺ ${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+  return `₺ ${n.toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 }
 
 export function formatDate(value: string | Date) {
   const d = typeof value === 'string' ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString('en-GB', {
+  return d.toLocaleDateString('tr-TR', {
     weekday: 'short',
     day: 'numeric',
     month: 'long',
@@ -25,7 +25,7 @@ export function shortDate(value: string | Date) {
 export function formatDateTime(value: string | Date) {
   const d = typeof value === 'string' ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return String(value);
-  return d.toLocaleString('en-GB', {
+  return d.toLocaleString('tr-TR', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',

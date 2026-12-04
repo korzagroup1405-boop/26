@@ -12,7 +12,7 @@ export default function NewsletterForm() {
     event.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setState('error');
-      setMessage('Please enter a valid email address.');
+      setMessage('Lütfen geçerli bir e-posta adresi girin.');
       return;
     }
     setState('loading');
@@ -24,18 +24,18 @@ export default function NewsletterForm() {
       });
       if (!response.ok) throw new Error('failed');
       setState('done');
-      setMessage('You are on the list. Look out for our seasonal invitations.');
+      setMessage('Listeye eklendiniz. Sezonluk davetlerimizi bekleyin.');
       setEmail('');
     } catch {
       setState('error');
-      setMessage('We could not add you right now. Please try again.');
+      setMessage('Şu anda sizi ekleyemedik. Lütfen tekrar deneyin.');
     }
   };
 
   return (
     <form onSubmit={submit} className="mt-5">
       <label htmlFor="newsletter-email" className="sr-only">
-        Email address
+        E-posta adresi
       </label>
       <div className="flex items-center gap-2 rounded-full border border-cream/15 bg-ink/50 p-1.5 pl-5 transition focus-within:border-gold/60">
         <input
@@ -46,14 +46,14 @@ export default function NewsletterForm() {
             setEmail(event.target.value);
             if (state !== 'idle') setState('idle');
           }}
-          placeholder="your@email.com"
+          placeholder="eposta@ornek.com"
           className="min-w-0 flex-1 bg-transparent text-sm text-cream placeholder:text-beige/40 focus:outline-none"
           aria-describedby="newsletter-status"
         />
         <button
           type="submit"
           disabled={state === 'loading'}
-          aria-label="Subscribe to the newsletter"
+          aria-label="Bültene abone ol"
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-ink transition hover:bg-goldSoft disabled:opacity-60"
         >
           {state === 'loading' ? (

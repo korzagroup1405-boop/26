@@ -9,16 +9,16 @@ import { useCart } from './cart/CartProvider';
 import { cx } from '@/lib/format';
 
 const LEFT_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/menu', label: 'Menu' },
-  { href: '/reservations', label: 'Book a Table' },
+  { href: '/', label: 'Ana Sayfa' },
+  { href: '/menu', label: 'Menü' },
+  { href: '/reservations', label: 'Masa Ayırt' },
 ];
 
 const RIGHT_LINKS = [
-  { href: '/about', label: 'About Us' },
-  { href: '/amenities', label: 'Amenities' },
-  { href: '/gallery', label: 'Gallery' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/about', label: 'Hakkımızda' },
+  { href: '/amenities', label: 'Ayrıcalıklar' },
+  { href: '/gallery', label: 'Galeri' },
+  { href: '/contact', label: 'İletişim' },
 ];
 
 type NavbarProps = {
@@ -73,7 +73,7 @@ export default function Navbar({ user }: NavbarProps) {
         <div className="container-x">
           <div className="grid h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-4 lg:h-[88px]">
             {/* Left */}
-            <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
+            <nav aria-label="Ana menü" className="hidden items-center gap-6 xl:flex">
               {LEFT_LINKS.map((link) => (
                 <Link
                   key={link.href}
@@ -89,7 +89,7 @@ export default function Navbar({ user }: NavbarProps) {
             <button
               type="button"
               onClick={() => setMobileOpen((open) => !open)}
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileOpen ? 'Menüyü kapat' : 'Menüyü aç'}
               aria-expanded={mobileOpen}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream transition hover:border-gold/60 hover:text-gold xl:hidden"
             >
@@ -103,7 +103,7 @@ export default function Navbar({ user }: NavbarProps) {
 
             {/* Right */}
             <div className="hidden items-center justify-end gap-6 xl:flex">
-              <nav aria-label="Secondary" className="flex items-center gap-6">
+              <nav aria-label="İkincil menü" className="flex items-center gap-6">
                 {RIGHT_LINKS.map((link) => (
                   <Link
                     key={link.href}
@@ -123,12 +123,12 @@ export default function Navbar({ user }: NavbarProps) {
                     className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-gold/40 px-4 text-[10px] font-medium uppercase tracking-[0.18em] text-cream transition hover:border-gold hover:text-gold"
                   >
                     {user.role === 'ADMIN' ? <LayoutDashboard size={14} /> : <UserRound size={14} />}
-                    {user.role === 'ADMIN' ? 'Dashboard' : 'My Account'}
+                    {user.role === 'ADMIN' ? 'Yönetim' : 'Hesabım'}
                   </Link>
                   <button
                     type="button"
                     onClick={logout}
-                    aria-label="Sign out"
+                    aria-label="Çıkış yap"
                     className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-cream/12 text-beige transition hover:border-gold/50 hover:text-gold"
                   >
                     <LogOut size={15} />
@@ -139,7 +139,7 @@ export default function Navbar({ user }: NavbarProps) {
                   href="/login"
                   className="inline-flex min-h-[44px] items-center rounded-full border border-gold/50 bg-gold/10 px-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-ink"
                 >
-                  Login / Sign Up
+                  Giriş / Kayıt
                 </Link>
               )}
             </div>
@@ -149,7 +149,7 @@ export default function Navbar({ user }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                aria-label={`Open your order — ${count} items`}
+                aria-label={`Siparişinizi açın — ${count} ürün`}
                 className="relative flex h-11 w-11 items-center justify-center rounded-full border border-cream/15 text-cream transition hover:border-gold/60 hover:text-gold"
               >
                 <ShoppingBag size={17} />
@@ -164,7 +164,7 @@ export default function Navbar({ user }: NavbarProps) {
                   href="/login"
                   className="flex h-11 items-center rounded-full border border-gold/50 px-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-gold"
                 >
-                  Login
+                  Giriş
                 </Link>
               )}
             </div>
@@ -193,7 +193,7 @@ export default function Navbar({ user }: NavbarProps) {
             mobileOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0',
           )}
         >
-          <nav aria-label="Mobile" className="flex flex-col divide-y divide-cream/8">
+          <nav aria-label="Mobil menü" className="flex flex-col divide-y divide-cream/8">
             {[...LEFT_LINKS, ...RIGHT_LINKS].map((link, index) => (
               <Link
                 key={link.href}
@@ -222,24 +222,24 @@ export default function Navbar({ user }: NavbarProps) {
                   href={user.role === 'ADMIN' ? '/admin' : '/account'}
                   className="btn-outline w-full"
                 >
-                  {user.role === 'ADMIN' ? 'Owner dashboard' : 'My account'}
+                  {user.role === 'ADMIN' ? 'Yönetim paneli' : 'Hesabım'}
                 </Link>
                 <button type="button" onClick={logout} className="btn-ghost w-full">
-                  Sign out
+                  Çıkış yap
                 </button>
               </>
             ) : (
               <>
                 <Link href="/login" className="btn-gold w-full">
-                  Login
+                  Giriş yap
                 </Link>
                 <Link href="/signup" className="btn-outline w-full">
-                  Create an account
+                  Hesap oluştur
                 </Link>
               </>
             )}
             <Link href="/reservations" className="btn-ghost w-full">
-              Book a table
+              Masa ayırt
             </Link>
           </div>
         </div>

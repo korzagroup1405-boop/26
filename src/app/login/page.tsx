@@ -6,7 +6,7 @@ import LoginForm from '@/components/auth/LoginForm';
 import { getSession } from '@/lib/auth';
 import { LOUNGE_IMAGE } from '@/lib/data';
 
-export const metadata: Metadata = { title: 'Login' };
+export const metadata: Metadata = { title: 'Giriş' };
 
 export default async function LoginPage({
   searchParams,
@@ -20,14 +20,14 @@ export default async function LoginPage({
   return (
     <AuthShell
       image={LOUNGE_IMAGE}
-      eyebrow="Welcome back"
-      title="Sign in to your table"
-      description="Manage your reservations and keep your details ready for the next evening."
+      eyebrow="Tekrar hoş geldiniz"
+      title="Masanıza giriş yapın"
+      description="Rezervasyonlarınızı yönetin ve bir sonraki akşam için bilgilerinizi hazır tutun."
       footer={
         <>
-          New to MEKAN 76?{' '}
+          MEKAN 76’da yeni misiniz?{' '}
           <Link href="/signup" className="text-gold underline-offset-4 hover:underline">
-            Create an account
+            Hesap oluşturun
           </Link>
         </>
       }

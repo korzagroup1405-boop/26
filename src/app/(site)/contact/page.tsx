@@ -7,9 +7,9 @@ import { Section } from '@/components/Section';
 import { getContent } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Contact',
+  title: 'İletişim',
   description:
-    'Contact MEKAN 76 KAFE NARGILE — address, phone, email and opening hours for our İstanbul kafe and nargile lounge.',
+    'MEKAN 76 KAFE NARGILE ile iletişime geçin — İstanbul’daki nargile salonumuzun adresi, telefonu, e-postası ve çalışma saatleri.',
 };
 
 export default async function ContactPage() {
@@ -19,13 +19,13 @@ export default async function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
+        eyebrow="İletişim"
         title={
           <>
-            Come and find <span className="italic text-gold">us</span>
+            Gelin, <span className="italic text-gold">bizi bulun</span>
           </>
         }
-        description="For reservations, private events or simply to ask what is burning on the grill tonight — we are here from late morning until the last ember."
+        description="Rezervasyonlar, özel etkinlikler ya da sadece bu akşam ızgarada ne olduğunu sormak için — sabahın geç saatlerinden son köze kadar buradayız."
       />
 
       <Section className="pt-12 sm:pt-16">
@@ -34,29 +34,29 @@ export default async function ContactPage() {
             {[
               {
                 Icon: MapPin,
-                title: 'Address',
+                title: 'Adres',
                 lines: [content.address],
                 href: mapsUrl,
-                action: 'Open in maps',
+                action: 'Haritada aç',
                 external: true,
               },
               {
                 Icon: Phone,
-                title: 'Phone',
+                title: 'Telefon',
                 lines: [content.phone],
                 href: `tel:${content.phone.replace(/[^\d+]/g, '')}`,
-                action: 'Call us',
+                action: 'Bizi arayın',
               },
               {
                 Icon: Mail,
-                title: 'Email',
+                title: 'E-posta',
                 lines: [content.email],
                 href: `mailto:${content.email}`,
-                action: 'Write to us',
+                action: 'Bize yazın',
               },
               {
                 Icon: Clock,
-                title: 'Hours',
+                title: 'Saatler',
                 lines: [content.hours_week, content.hours_weekend],
               },
             ].map(({ Icon, title, lines, href, action, external }) => (
@@ -100,13 +100,13 @@ export default async function ContactPage() {
                 }}
               />
               <div className="relative">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-gold">The Location</p>
+                <p className="text-[10px] uppercase tracking-[0.3em] text-gold">Konum</p>
                 <h2 className="mt-3 font-display text-2xl text-cream">
                   Kordon Caddesi, Beşiktaş
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-beige">
-                  Two minutes from the ferry pier, behind the plane trees. Look for the amber
-                  lanterns and the brass door.
+                  Vapur iskelesinden iki dakika, çınar ağaçlarının arkasında. Kehribar fenerleri ve
+                  pirinç kapıyı arayın.
                 </p>
                 <a
                   href={mapsUrl}
@@ -114,15 +114,15 @@ export default async function ContactPage() {
                   rel="noreferrer noopener"
                   className="btn-outline mt-6 w-full"
                 >
-                  Get directions <ArrowRight size={14} />
+                  Yol tarifi al <ArrowRight size={14} />
                 </a>
               </div>
             </div>
 
             <div className="rounded-xl2 border border-gold/15 bg-wine/40 p-7">
-              <h2 className="font-display text-2xl text-cream">Follow the evening</h2>
+              <h2 className="font-display text-2xl text-cream">Akşamı takip edin</h2>
               <p className="mt-2 text-sm text-beige">
-                New menus, live music nights and late invitations.
+                Yeni menüler, canlı müzik geceleri ve geç saat davetleri.
               </p>
               <div className="mt-5 flex gap-3">
                 {[
@@ -135,7 +135,7 @@ export default async function ContactPage() {
                     href={href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    aria-label={`MEKAN 76 on ${label}`}
+                    aria-label={`MEKAN 76 ${label}`}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/12 text-beige transition hover:-translate-y-0.5 hover:border-gold/60 hover:text-gold"
                   >
                     <Icon size={16} />
@@ -143,22 +143,22 @@ export default async function ContactPage() {
                 ))}
               </div>
               <h2 className="mt-7 text-[10px] uppercase tracking-[0.28em] text-gold">
-                The Evening Letter
+                Akşam Mektubu
               </h2>
               <NewsletterForm />
             </div>
 
             <div className="rounded-xl2 border border-gold/15 bg-ink/40 p-7">
-              <h2 className="font-display text-2xl text-cream">Planning something bigger?</h2>
+              <h2 className="font-display text-2xl text-cream">Daha büyük bir plan mı?</h2>
               <p className="mt-2 text-sm leading-relaxed text-beige">
-                Private dining, birthdays and company evenings for up to 60 guests.
+                60 kişiye kadar özel yemekler, doğum günleri ve şirket akşamları.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a href={`tel:${content.phone.replace(/[^\d+]/g, '')}`} className="btn-gold">
-                  Call events
+                  Etkinlik için arayın
                 </a>
                 <Link href="/reservations" className="btn-outline">
-                  Book a table
+                  Masa ayırt
                 </Link>
               </div>
             </div>

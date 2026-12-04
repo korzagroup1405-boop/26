@@ -81,16 +81,16 @@ export default function ReservationForm({
 
   const validate = () => {
     const next: Errors = {};
-    if (form.name.trim().length < 2) next.name = 'Please tell us your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'Enter a valid email address.';
-    if (form.phone.replace(/\D/g, '').length < 7) next.phone = 'Enter a reachable phone number.';
-    if (!form.date) next.date = 'Choose a date.';
-    else if (form.date < todayIso()) next.date = 'Choose today or a future date.';
-    if (!form.time) next.time = 'Choose a time.';
+    if (form.name.trim().length < 2) next.name = 'Lütfen adınızı yazın.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'Geçerli bir e-posta adresi girin.';
+    if (form.phone.replace(/\D/g, '').length < 7) next.phone = 'Ulaşılabilir bir telefon numarası girin.';
+    if (!form.date) next.date = 'Bir tarih seçin.';
+    else if (form.date < todayIso()) next.date = 'Bugünü ya da ileri bir tarihi seçin.';
+    if (!form.time) next.time = 'Bir saat seçin.';
     const guests = Number(form.guests);
-    if (!Number.isFinite(guests) || guests < 1) next.guests = 'At least one guest is required.';
+    if (!Number.isFinite(guests) || guests < 1) next.guests = 'En az bir misafir olmalı.';
     if (form.time && remaining(form.time) < guests) {
-      next.time = 'That sitting is full — please choose another time.';
+      next.time = 'Bu oturum dolu — lütfen başka bir saat seçin.';
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -108,11 +108,11 @@ export default function ReservationForm({
         body: JSON.stringify({ ...form, guests: Number(form.guests) }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data?.error ?? 'We could not save your reservation.');
+      if (!response.ok) throw new Error(data?.error ?? 'Rezervasyonunuzu kaydedemedik.');
       setResult(data.reservation);
       setStatus('done');
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : 'Something went wrong.');
+      setServerError(error instanceof Error ? error.message : 'Bir şeyler ters gitti.');
       setStatus('idle');
     }
   };
@@ -132,22 +132,22 @@ export default function ReservationForm({
             </span>
           </span>
           <p className="mt-7 text-[10px] uppercase tracking-[0.34em] text-gold">
-            Your invitation
+            Davetiyeniz
           </p>
           <h3 className="mt-3 font-display text-[clamp(1.9rem,4vw,2.6rem)] leading-tight text-cream">
-            Your table is requested
+            Masanız talep edildi
           </h3>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-beige">
-            Thank you, {result.name.split(' ')[0]}. We have received your request and will confirm
-            it by email shortly.
+            Teşekkürler {result.name.split(' ')[0]}. Talebinizi aldık, kısa süre içinde e-posta ile
+            onaylayacağız.
           </p>
 
           <dl className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gold/20 bg-gold/15 text-left">
             {[
-              ['Reference', reference('MK76', result.id)],
-              ['Date', formatDate(result.date)],
-              ['Time', result.time],
-              ['Guests', `${result.guests} ${result.guests === 1 ? 'guest' : 'guests'}`],
+              ['Referans', reference('MK76', result.id)],
+              ['Tarih', formatDate(result.date)],
+              ['Saat', result.time],
+              ['Kişi', `${result.guests} kişi`],
             ].map(([label, value]) => (
               <div key={label} className="bg-ink/80 px-4 py-4">
                 <dt className="text-[9px] uppercase tracking-[0.24em] text-beige/60">{label}</dt>
@@ -159,7 +159,7 @@ export default function ReservationForm({
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             {signedIn && (
               <Link href="/account" className="btn-gold">
-                View my reservations
+                Rezervasyonlarımı gör
               </Link>
             )}
             <button
@@ -171,7 +171,7 @@ export default function ReservationForm({
               }}
               className="btn-outline"
             >
-              Book another table
+              Yeni masa ayırt
             </button>
           </div>
           <p className="mt-6 text-[11px] leading-relaxed text-beige/50">{note}</p>
@@ -190,9 +190,9 @@ export default function ReservationForm({
 
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-gold">Reservation</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-gold">Rezervasyon</p>
           <h3 className="mt-2 font-display text-[26px] leading-none text-cream">
-            Reserve your evening
+            Akşamınızı ayırtın
           </h3>
         </div>
         <span className="hidden h-11 w-11 items-center justify-center rounded-full border border-gold/25 text-gold sm:flex">
@@ -202,26 +202,26 @@ export default function ReservationForm({
 
       <div className="mt-7 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Full name" error={errors.name} htmlFor="res-name">
+          <Field label="Ad soyad" error={errors.name} htmlFor="res-name">
             <input
               id="res-name"
               value={form.name}
               onChange={(event) => update('name', event.target.value)}
               className="field"
-              placeholder="Your name"
+              placeholder="Adınız"
               autoComplete="name"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'res-name-error' : undefined}
             />
           </Field>
-          <Field label="Email" error={errors.email} htmlFor="res-email" errorId="res-email-error">
+          <Field label="E-posta" error={errors.email} htmlFor="res-email" errorId="res-email-error">
             <input
               id="res-email"
               type="email"
               value={form.email}
               onChange={(event) => update('email', event.target.value)}
               className="field"
-              placeholder="you@email.com"
+              placeholder="eposta@ornek.com"
               autoComplete="email"
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'res-email-error' : undefined}
@@ -230,7 +230,7 @@ export default function ReservationForm({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Phone" error={errors.phone} htmlFor="res-phone" errorId="res-phone-error">
+          <Field label="Telefon" error={errors.phone} htmlFor="res-phone" errorId="res-phone-error">
             <input
               id="res-phone"
               type="tel"
@@ -243,7 +243,7 @@ export default function ReservationForm({
               aria-describedby={errors.phone ? 'res-phone-error' : undefined}
             />
           </Field>
-          <Field label="Guests" error={errors.guests} htmlFor="res-guests" errorId="res-guests-error">
+          <Field label="Kişi sayısı" error={errors.guests} htmlFor="res-guests" errorId="res-guests-error">
             <div className="relative">
               <select
                 id="res-guests"
@@ -254,7 +254,7 @@ export default function ReservationForm({
               >
                 {Array.from({ length: 8 }, (_, index) => index + 1).map((value) => (
                   <option key={value} value={value} className="bg-ink text-cream">
-                    {value} {value === 1 ? 'guest' : 'guests'}
+                    {value} kişi
                   </option>
                 ))}
               </select>
@@ -267,7 +267,7 @@ export default function ReservationForm({
           </Field>
         </div>
 
-        <Field label="Date" error={errors.date} htmlFor="res-date" errorId="res-date-error">
+        <Field label="Tarih" error={errors.date} htmlFor="res-date" errorId="res-date-error">
           <input
             id="res-date"
             type="date"
@@ -282,9 +282,9 @@ export default function ReservationForm({
 
         <fieldset>
           <legend className="label">
-            Time {loadingSlots && <span className="normal-case tracking-normal text-beige/50">· checking availability…</span>}
+            Saat {loadingSlots && <span className="normal-case tracking-normal text-beige/50">· uygunluk kontrol ediliyor…</span>}
           </legend>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Reservation time">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Rezervasyon saati">
             {TIME_SLOTS.map((slot) => {
               const left = remaining(slot);
               const full = left <= 0;
@@ -312,7 +312,7 @@ export default function ReservationForm({
                       selected ? 'text-ink/70' : 'text-beige/50',
                     )}
                   >
-                    {full ? 'Full' : `${left} seats`}
+                    {full ? 'Dolu' : `${left} yer`}
                   </span>
                 </button>
               );
@@ -321,14 +321,14 @@ export default function ReservationForm({
           {errors.time && <FieldError id="res-time-error" message={errors.time} />}
         </fieldset>
 
-        <Field label="Special requests" htmlFor="res-requests" optional>
+        <Field label="Özel istekler" htmlFor="res-requests" optional>
           <textarea
             id="res-requests"
             value={form.requests}
             onChange={(event) => update('requests', event.target.value)}
             rows={3}
             className="field resize-none"
-            placeholder="Anniversary, terrace table, shisha preference…"
+            placeholder="Yıl dönümü, teras masası, nargile tercihi…"
           />
         </Field>
       </div>
@@ -346,11 +346,11 @@ export default function ReservationForm({
       <button type="submit" disabled={status === 'submitting'} className="btn-gold mt-6 w-full disabled:opacity-60">
         {status === 'submitting' ? (
           <>
-            <Loader2 size={15} className="animate-spin" /> Sending request
+            <Loader2 size={15} className="animate-spin" /> Gönderiliyor
           </>
         ) : (
           <>
-            Request my table <ArrowRight size={15} />
+            Masamı talep et <ArrowRight size={15} />
           </>
         )}
       </button>
@@ -381,7 +381,7 @@ function Field({
     <div>
       <label htmlFor={htmlFor} className="label">
         {label}
-        {optional && <span className="ml-1 normal-case tracking-normal text-beige/40">(optional)</span>}
+        {optional && <span className="ml-1 normal-case tracking-normal text-beige/40">(isteğe bağlı)</span>}
       </label>
       {children}
       {error && <FieldError id={errorId ?? `${htmlFor}-error`} message={error} />}

@@ -8,29 +8,29 @@ import Reveal from '@/components/Reveal';
 import { getGallery } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Amenities',
+  title: 'Ayrıcalıklar',
   description:
-    'Outdoor seating, a premium bar, live music and valet parking — the four quiet luxuries of MEKAN 76 KAFE NARGILE.',
+    'Açık hava oturma alanı, premium bar, canlı müzik ve vale hizmeti — MEKAN 76 KAFE NARGILE’nin dört sessiz lüksü.',
 };
 
 export default async function AmenitiesPage() {
   const gallery = await getGallery();
   const rituals = [
     {
-      title: 'The coffee ritual',
-      copy: 'Turkish coffee is ground to order and simmered on hot copper sand, then carried to the table with lokum and a glass of cold water.',
+      title: 'Kahve ritüeli',
+      copy: 'Türk kahvesi sipariş üzerine öğütülür, sıcak bakır kumda ağır ağır pişer; lokum ve bir bardak soğuk suyla masanıza gelir.',
       image: gallery[6]?.image ?? gallery[0]?.image,
       label: 'Kafe',
     },
     {
-      title: 'The nargile ritual',
-      copy: 'Tobacco is blended in-house, packed by hand and crowned with coconut charcoal — brought to your table with a brass tray and a fresh mouthpiece.',
+      title: 'Nargile ritüeli',
+      copy: 'Tütün evimizde harmanlanır, elde doldurulur ve hindistan cevizi közüyle taçlandırılır — pirinç tepsi ve yeni bir ağızlıkla masanıza getirilir.',
       image: gallery[3]?.image ?? gallery[0]?.image,
       label: 'Nargile',
     },
     {
-      title: 'The charcoal ritual',
-      copy: 'Lamb, chicken and kofta meet the grill only after the coals have burned down to a clean, white heat — the reason our mains taste of smoke, not fire.',
+      title: 'Köz ritüeli',
+      copy: 'Kuzu, tavuk ve köfte ızgaraya ancak köz beyaz bir ateşe dönüştükten sonra çıkar — ana yemeklerimizin ateş değil duman kokmasının sebebi budur.',
       image: gallery[11]?.image ?? gallery[0]?.image,
       label: 'Mangal',
     },
@@ -39,13 +39,13 @@ export default async function AmenitiesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Amenities"
+        eyebrow="Ayrıcalıklar"
         title={
           <>
-            Four quiet <span className="italic text-gold">luxuries</span>
+            Dört sessiz <span className="italic text-gold">lüks</span>
           </>
         }
-        description="The details that turn a dinner into an evening — a terrace under the vines, a bar that knows your order, live oud and a valet who has the car waiting."
+        description="Bir akşam yemeğini gecenin kendisine dönüştüren detaylar — asmaların altındaki teras, siparişinizi bilen bir bar, canlı ud ve arabayı hazır tutan bir vale."
       />
 
       <Section className="pt-12 sm:pt-16">
@@ -57,10 +57,10 @@ export default async function AmenitiesPage() {
       <Section tone="wine">
         <div className="container-x">
           <SectionHeading
-            eyebrow="House Rituals"
+            eyebrow="Ev Ritüelleri"
             title={
               <>
-                Three things we refuse <span className="italic text-gold">to rush</span>
+                Acele etmeyi reddettiğimiz <span className="italic text-gold">üç şey</span>
               </>
             }
           />
@@ -98,10 +98,10 @@ export default async function AmenitiesPage() {
 
           <div className="mt-16 flex flex-wrap items-center gap-4">
             <Link href="/reservations" className="btn-gold">
-              Book a table <ArrowRight size={15} />
+              Masa ayırt <ArrowRight size={15} />
             </Link>
             <Link href="/gallery" className="btn-outline">
-              See the rooms
+              Salonları görün
             </Link>
           </div>
         </div>

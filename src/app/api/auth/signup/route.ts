@@ -11,14 +11,14 @@ export async function POST(request: Request) {
     const password = String(body.password ?? '');
 
     if (name.length < 2) {
-      return NextResponse.json({ error: 'Please enter your full name.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen tam adınızı girin.' }, { status: 400 });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen geçerli bir e-posta adresi girin.' }, { status: 400 });
     }
     if (password.length < 8) {
       return NextResponse.json(
-        { error: 'Your password needs at least 8 characters.' },
+        { error: 'Şifreniz en az 8 karakter olmalı.' },
         { status: 400 },
       );
     }
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     const existing = await one('SELECT id FROM users WHERE email = $1', [email]);
     if (existing) {
       return NextResponse.json(
-        { error: 'An account with this email already exists. Try signing in.' },
+        { error: 'Bu e-posta ile bir hesap zaten var. Giriş yapmayı deneyin.' },
         { status: 409 },
       );
     }
@@ -40,13 +40,13 @@ export async function POST(request: Request) {
     );
 
     if (!user) {
-      return NextResponse.json({ error: 'Could not create your account.' }, { status: 500 });
+      return NextResponse.json({ error: 'Hesabınız oluşturulamadı.' }, { status: 500 });
     }
 
     await createSession(user);
     return NextResponse.json({ user });
   } catch (error) {
     console.error('[signup]', error);
-    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 });
+    return NextResponse.json({ error: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.' }, { status: 500 });
   }
 }

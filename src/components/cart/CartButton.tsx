@@ -10,7 +10,7 @@ export default function CartButton() {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      aria-label={`Open your order — ${count} items`}
+      aria-label={`Siparişinizi açın — ${count} ürün`}
       className="group fixed bottom-5 right-5 z-[70] flex items-center gap-3 rounded-full border border-gold/50 bg-ink/90 py-2 pl-2 pr-5 text-cream shadow-gold backdrop-blur transition-all duration-500 hover:border-gold hover:bg-wine sm:bottom-7 sm:right-7"
     >
       <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-gold text-ink">
@@ -22,9 +22,9 @@ export default function CartButton() {
         )}
       </span>
       <span className="hidden text-left sm:block">
-        <span className="block text-[9px] uppercase tracking-[0.24em] text-beige/70">Your tray</span>
+        <span className="block text-[9px] uppercase tracking-[0.24em] text-beige/70">Tepsiniz</span>
         <span className="block text-[13px] font-medium text-cream">
-          {count > 0 ? `${count} item${count > 1 ? 's' : ''}` : 'Order food'}
+          {count > 0 ? `${count} ürün` : 'Sipariş ver'}
         </span>
       </span>
       <span className="sr-only">{subtotal}</span>

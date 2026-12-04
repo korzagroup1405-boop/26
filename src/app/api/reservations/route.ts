@@ -15,27 +15,27 @@ export async function POST(request: Request) {
     const requests = String(body.requests ?? '').trim() || null;
 
     if (name.length < 2) {
-      return NextResponse.json({ error: 'Please tell us your name.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen adınızı yazın.' }, { status: 400 });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen geçerli bir e-posta adresi girin.' }, { status: 400 });
     }
     if (phone.replace(/\D/g, '').length < 7) {
-      return NextResponse.json({ error: 'Please enter a reachable phone number.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen ulaşılabilir bir telefon numarası girin.' }, { status: 400 });
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      return NextResponse.json({ error: 'Please choose a valid date.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen geçerli bir tarih seçin.' }, { status: 400 });
     }
     const today = new Date().toISOString().slice(0, 10);
     if (date < today) {
-      return NextResponse.json({ error: 'Please choose today or a future date.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen bugünü ya da ileri bir tarihi seçin.' }, { status: 400 });
     }
     if (!TIME_SLOTS.includes(time)) {
-      return NextResponse.json({ error: 'Please choose a sitting time.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen bir oturum saati seçin.' }, { status: 400 });
     }
     if (!Number.isInteger(guests) || guests < 1 || guests > 8) {
       return NextResponse.json(
-        { error: 'Online reservations cover 1–8 guests. For larger parties please call us.' },
+        { error: 'Çevrimiçi rezervasyonlar 1–8 kişi içindir. Daha kalabalık gruplar için lütfen bizi arayın.' },
         { status: 400 },
       );
     }
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     );
     if (Number(booked?.total ?? 0) + guests > CAPACITY_PER_SLOT) {
       return NextResponse.json(
-        { error: 'That sitting is full. Please choose another time.' },
+        { error: 'Bu oturum dolu. Lütfen başka bir saat seçin.' },
         { status: 409 },
       );
     }

@@ -10,7 +10,7 @@ import { query } from '@/lib/db';
 import { formatDate } from '@/lib/format';
 import type { Reservation } from '@/lib/types';
 
-export const metadata: Metadata = { title: 'My Account' };
+export const metadata: Metadata = { title: 'Hesabım' };
 
 export default async function AccountPage() {
   const user = await getCurrentUser();
@@ -26,13 +26,13 @@ export default async function AccountPage() {
   return (
     <>
       <PageHeader
-        eyebrow="My Account"
+        eyebrow="Hesabım"
         title={
           <>
-            Welcome back, <span className="italic text-gold">{user.name.split(' ')[0]}</span>
+            Tekrar hoş geldiniz, <span className="italic text-gold">{user.name.split(' ')[0]}</span>
           </>
         }
-        description="Your reservations, details and the evenings still to come."
+        description="Rezervasyonlarınız, bilgileriniz ve henüz yaşanacak akşamlar."
       />
 
       <Section className="pt-12 sm:pt-16">
@@ -51,7 +51,7 @@ export default async function AccountPage() {
                 <div className="min-w-0">
                   <p className="truncate font-display text-xl text-cream">{user.name}</p>
                   <p className="text-[9px] uppercase tracking-[0.24em] text-gold/70">
-                    {user.role === 'ADMIN' ? 'Owner' : 'Guest'}
+                    {user.role === 'ADMIN' ? 'İşletme Sahibi' : 'Misafir'}
                   </p>
                 </div>
               </div>
@@ -69,39 +69,39 @@ export default async function AccountPage() {
                 )}
                 <li className="flex items-center gap-3">
                   <ShieldCheck size={14} className="shrink-0 text-gold/70" aria-hidden="true" />
-                  <span>Member since {formatDate(user.created_at)}</span>
+                  <span>{formatDate(user.created_at)} tarihinden beri üye</span>
                 </li>
               </ul>
 
               {user.role === 'ADMIN' && (
                 <Link href="/admin" className="btn-gold mt-6 w-full">
-                  Owner dashboard <ArrowRight size={14} />
+                  Yönetim paneli <ArrowRight size={14} />
                 </Link>
               )}
               <Link href="/reservations" className="btn-outline mt-3 w-full">
-                Book a new table
+                Yeni masa ayırt
               </Link>
             </div>
 
             <div className="rounded-xl2 border border-gold/15 bg-ink/40 p-6">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Need to change something?</p>
+              <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Bir şeyi değiştirmek ister misiniz?</p>
               <p className="mt-2 text-sm leading-relaxed text-beige">
-                Cancel here, or call the house and we will adjust the table for you.
+                Buradan iptal edin ya da bizi arayın; masanızı sizin için ayarlayalım.
               </p>
               <Link
                 href="/contact"
                 className="mt-4 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-beige transition hover:text-gold"
               >
-                Contact us <ArrowRight size={13} />
+                Bize ulaşın <ArrowRight size={13} />
               </Link>
             </div>
           </aside>
 
           <div>
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="font-display text-3xl text-cream">Your reservations</h2>
+              <h2 className="font-display text-3xl text-cream">Rezervasyonlarınız</h2>
               <span className="text-[10px] uppercase tracking-[0.22em] text-beige/60">
-                {reservations.length} total
+                toplam {reservations.length}
               </span>
             </div>
             <div className="mt-6">

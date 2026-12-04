@@ -12,7 +12,7 @@ export async function PATCH(
   const { id } = await params;
   const numericId = Number(id);
   if (!Number.isInteger(numericId)) {
-    return NextResponse.json({ error: 'Invalid reservation.' }, { status: 400 });
+    return NextResponse.json({ error: 'Geçersiz rezervasyon.' }, { status: 400 });
   }
 
   const rows = await query(
@@ -23,7 +23,7 @@ export async function PATCH(
   );
 
   if (rows.length === 0) {
-    return NextResponse.json({ error: 'Reservation not found.' }, { status: 404 });
+    return NextResponse.json({ error: 'Rezervasyon bulunamadı.' }, { status: 404 });
   }
 
   return NextResponse.json({ ok: true });

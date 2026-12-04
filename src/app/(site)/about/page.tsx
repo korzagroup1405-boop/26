@@ -9,16 +9,16 @@ import { getContent } from '@/lib/content';
 import { ABOUT_IMAGE, LOUNGE_IMAGE } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'About Us',
+  title: 'Hakkımızda',
   description:
-    'The story of MEKAN 76 KAFE NARGILE — a Turkish kafe and nargile lounge in İstanbul, devoted to charcoal, cardamom and conversation since 1976.',
+    'MEKAN 76 KAFE NARGILE’nin hikâyesi — İstanbul’da, 1976’dan beri köze, kakuleye ve sohbete adanmış bir nargile salonu ve kafe.',
 };
 
 const TIMELINE = [
-  ['1976', 'The first room', 'A twelve-table kafe opens off Kordon Caddesi, serving coffee and nargile to the neighbourhood.'],
-  ['1998', 'The grill arrives', 'The charcoal mangal is installed at the back of the salon and the kitchen begins to take centre stage.'],
-  ['2014', 'The brass bar', 'A copper-topped bar is added, and the first house cocktails are poured.'],
-  ['Today', 'The long evening', 'Three rooms, a terrace and a bar — still lit by amber lamps, still in no hurry.'],
+  ['1976', 'İlk salon', 'Kordon Caddesi’nin hemen yanında on iki masalı bir kafe açılır; mahalleye kahve ve nargile sunar.'],
+  ['1998', 'Izgara gelir', 'Salonun arkasına kömür mangalı kurulur ve mutfak yavaş yavaş sahnenin ortasına yerleşir.'],
+  ['2014', 'Pirinç bar', 'Bakır kaplı bir bar eklenir ve ilk ev kokteylleri sunulur.'],
+  ['Bugün', 'Uzun akşam', 'Üç salon, bir teras ve bir bar — hâlâ kehribar lambalarla aydınlanıyor, hâlâ acelesi yok.'],
 ];
 
 export default async function AboutPage() {
@@ -27,13 +27,13 @@ export default async function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Our Story"
+        eyebrow="Hikâyemiz"
         title={
           <>
-            Since 1976, <span className="italic text-gold">in no hurry</span>
+            1976’dan beri, <span className="italic text-gold">acelesiz</span>
           </>
         }
-        description="A Turkish kafe and nargile lounge in the heart of İstanbul — built for the kind of evening that refuses to end."
+        description="İstanbul’un kalbinde bir nargile salonu ve kafe — bitmeyi reddeden akşamlar için kurulmuş."
         image={ABOUT_IMAGE}
       />
 
@@ -44,14 +44,14 @@ export default async function AboutPage() {
               <div aria-hidden="true" className="absolute -inset-4 rounded-[40px] border border-gold/15" />
               <img
                 src={LOUNGE_IMAGE}
-                alt="The terrace at MEKAN 76 KAFE NARGILE, lit by low amber lamps"
+                alt="MEKAN 76 KAFE NARGILE’nin loş kehribar lambalarla aydınlanan terası"
                 className="relative aspect-[4/5] w-full rounded-xl2 object-cover shadow-soft"
                 loading="lazy"
               />
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <span className="eyebrow">The House</span>
+            <span className="eyebrow">Ev</span>
             <h2 className="mt-5 font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.08] text-cream text-balance">
               {content.about_title}
             </h2>
@@ -62,16 +62,16 @@ export default async function AboutPage() {
               {content.about_text_2}
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-beige/85 sm:text-base">
-              Nothing here is designed to be finished quickly. The coals are lit early, the coffee
-              is ground to order, and the music is kept low enough for a conversation to last
-              through the night.
+              Burada hiçbir şey hızlı bitmek için tasarlanmadı. Közler erken yakılır, kahve sipariş
+              üzerine öğütülür ve müzik, sohbetin gece boyu sürmesine izin verecek kadar kısık
+              tutulur.
             </p>
 
             <div className="mt-9 grid grid-cols-3 gap-4 border-t border-gold/15 pt-7">
               {[
-                ['1976', 'Established'],
-                ['3', 'Rooms & terrace'],
-                ['60', 'Seats for events'],
+                ['1976', 'Kuruluş'],
+                ['3', 'Salon & teras'],
+                ['60', 'Davetlik kişi'],
               ].map(([value, label]) => (
                 <div key={label}>
                   <p className="font-display text-3xl text-gold">{value}</p>
@@ -87,10 +87,10 @@ export default async function AboutPage() {
         <div className="container-x">
           <SectionHeading
             align="center"
-            eyebrow="Milestones"
+            eyebrow="Dönüm noktaları"
             title={
               <>
-                Four rooms, <span className="italic text-gold">one long evening</span>
+                Dört salon, <span className="italic text-gold">tek uzun akşam</span>
               </>
             }
           />
@@ -112,23 +112,23 @@ export default async function AboutPage() {
       <Section>
         <div className="container-x">
           <SectionHeading
-            eyebrow="The Details"
+            eyebrow="Detaylar"
             title={
               <>
-                What makes the room <span className="italic text-gold">feel like this</span>
+                Salona bu hissi veren <span className="italic text-gold">şeyler</span>
               </>
             }
-            description="Four amenities, chosen because they let an evening breathe."
+            description="Bir akşamın nefes almasını sağladığı için seçilmiş dört ayrıcalık."
           />
           <div className="mt-12">
             <Amenities />
           </div>
           <div className="mt-12 flex flex-wrap gap-4">
             <Link href="/reservations" className="btn-gold">
-              Book a table <ArrowRight size={15} />
+              Masa ayırt <ArrowRight size={15} />
             </Link>
             <Link href="/menu" className="btn-outline">
-              Explore the menu
+              Menüyü keşfet
             </Link>
           </div>
         </div>

@@ -7,7 +7,7 @@ export async function POST(request: Request) {
     const email = String(body.email ?? '').trim().toLowerCase();
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen geçerli bir e-posta adresi girin.' }, { status: 400 });
     }
 
     await pool.query('INSERT INTO subscribers (email) VALUES ($1) ON CONFLICT (email) DO NOTHING', [
@@ -17,6 +17,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error('[newsletter]', error);
-    return NextResponse.json({ error: 'Could not subscribe right now.' }, { status: 500 });
+    return NextResponse.json({ error: 'Şu anda abonelik alınamıyor.' }, { status: 500 });
   }
 }

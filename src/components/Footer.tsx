@@ -5,12 +5,12 @@ import NewsletterForm from './NewsletterForm';
 import type { Content } from '@/lib/content';
 
 const EXPLORE = [
-  { href: '/menu', label: 'Menu' },
-  { href: '/reservations', label: 'Book a Table' },
-  { href: '/about', label: 'About Us' },
-  { href: '/amenities', label: 'Amenities' },
-  { href: '/gallery', label: 'Gallery' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/menu', label: 'Menü' },
+  { href: '/reservations', label: 'Masa Ayırt' },
+  { href: '/about', label: 'Hakkımızda' },
+  { href: '/amenities', label: 'Ayrıcalıklar' },
+  { href: '/gallery', label: 'Galeri' },
+  { href: '/contact', label: 'İletişim' },
 ];
 
 export default function Footer({ content }: { content: Content }) {
@@ -31,8 +31,8 @@ export default function Footer({ content }: { content: Content }) {
           <div>
             <Logo size="md" asLink={false} className="items-start" />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-beige">
-              A Turkish lounge and restaurant devoted to charcoal, cardamom and conversation —
-              in the heart of İstanbul since 1976.
+              Köz ateşine, karanfile ve sohbete adanmış bir nargile salonu ve restoran —
+              1976’dan beri İstanbul’un kalbinde.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {socials.map(({ href, label, Icon }) => (
@@ -41,7 +41,7 @@ export default function Footer({ content }: { content: Content }) {
                   href={href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  aria-label={`MEKAN 76 on ${label}`}
+                  aria-label={`MEKAN 76 ${label}`}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/12 text-beige transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:text-gold"
                 >
                   <Icon size={16} />
@@ -50,8 +50,8 @@ export default function Footer({ content }: { content: Content }) {
             </div>
           </div>
 
-          <nav aria-label="Footer navigation">
-            <h2 className="text-[10px] uppercase tracking-[0.3em] text-gold">Explore</h2>
+          <nav aria-label="Alt bilgi menüsü">
+            <h2 className="text-[10px] uppercase tracking-[0.3em] text-gold">Keşfet</h2>
             <ul className="mt-5 space-y-3">
               {EXPLORE.map((link) => (
                 <li key={link.href}>
@@ -68,7 +68,7 @@ export default function Footer({ content }: { content: Content }) {
           </nav>
 
           <div>
-            <h2 className="text-[10px] uppercase tracking-[0.3em] text-gold">Visit</h2>
+            <h2 className="text-[10px] uppercase tracking-[0.3em] text-gold">Ziyaret</h2>
             <ul className="mt-5 space-y-4 text-sm text-beige">
               <li className="flex gap-3">
                 <MapPin size={15} className="mt-0.5 shrink-0 text-gold/70" />
@@ -102,7 +102,7 @@ export default function Footer({ content }: { content: Content }) {
               </li>
             </ul>
             <h2 className="mt-8 text-[10px] uppercase tracking-[0.3em] text-gold">
-              The Evening Letter
+              Akşam Mektubu
             </h2>
             <NewsletterForm />
           </div>
@@ -110,10 +110,10 @@ export default function Footer({ content }: { content: Content }) {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/8 pt-7 text-center sm:flex-row sm:text-left">
           <p className="text-[11px] uppercase tracking-[0.2em] text-beige/60">
-            © {new Date().getFullYear()} MEKAN 76 KAFE NARGILE · All rights reserved
+            © {new Date().getFullYear()} MEKAN 76 KAFE NARGILE · Tüm hakları saklıdır
           </p>
           <p className="text-[11px] text-beige/45">
-            Demo website — sample menu, prices and contact details are editable.
+            Demo site — örnek menü, fiyatlar ve iletişim bilgileri düzenlenebilir.
           </p>
         </div>
       </div>

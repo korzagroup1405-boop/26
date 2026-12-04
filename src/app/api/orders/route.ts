@@ -14,13 +14,13 @@ export async function POST(request: Request) {
       : [];
 
     if (customerName.length < 2) {
-      return NextResponse.json({ error: 'Please add your name.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen adınızı ekleyin.' }, { status: 400 });
     }
     if (phone.replace(/\D/g, '').length < 7) {
-      return NextResponse.json({ error: 'Please add a reachable phone number.' }, { status: 400 });
+      return NextResponse.json({ error: 'Lütfen ulaşılabilir bir telefon numarası ekleyin.' }, { status: 400 });
     }
     if (rawItems.length === 0) {
-      return NextResponse.json({ error: 'Your order is empty.' }, { status: 400 });
+      return NextResponse.json({ error: 'Siparişiniz boş.' }, { status: 400 });
     }
 
     const requested = rawItems
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       .slice(0, 30);
 
     if (requested.length === 0) {
-      return NextResponse.json({ error: 'Your order is empty.' }, { status: 400 });
+      return NextResponse.json({ error: 'Siparişiniz boş.' }, { status: 400 });
     }
 
     const ids = requested.map((item) => item.id);
@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const priced: { id: number; name: string; price: string }[] = rows?.items ?? [];
     if (priced.length === 0) {
       return NextResponse.json(
-        { error: 'These items are no longer available. Please refresh the menu.' },
+        { error: 'Bu ürünler artık mevcut değil. Lütfen menüyü yenileyin.' },
         { status: 409 },
       );
     }
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
       .filter(Boolean) as { id: number; name: string; price: number; qty: number }[];
 
     if (items.length === 0) {
-      return NextResponse.json({ error: 'Your order is empty.' }, { status: 400 });
+      return NextResponse.json({ error: 'Siparişiniz boş.' }, { status: 400 });
     }
 
     const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -80,6 +80,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ order }, { status: 201 });
   } catch (error) {
     console.error('[orders]', error);
-    return NextResponse.json({ error: 'We could not place your order.' }, { status: 500 });
+    return NextResponse.json({ error: 'Siparişinizi oluşturamadık.' }, { status: 500 });
   }
 }

@@ -22,12 +22,12 @@ export default function LoginForm({ next }: { next?: string }) {
         body: JSON.stringify(form),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data?.error ?? 'Could not sign in.');
+      if (!response.ok) throw new Error(data?.error ?? 'Giriş yapılamadı.');
       const target = next || (data.user?.role === 'ADMIN' ? '/admin' : '/account');
       router.push(target);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not sign in.');
+      setError(err instanceof Error ? err.message : 'Giriş yapılamadı.');
       setLoading(false);
     }
   };
@@ -36,7 +36,7 @@ export default function LoginForm({ next }: { next?: string }) {
     <form onSubmit={submit} className="space-y-4" noValidate>
       <div>
         <label htmlFor="login-email" className="label">
-          Email
+          E-posta
         </label>
         <input
           id="login-email"
@@ -46,13 +46,13 @@ export default function LoginForm({ next }: { next?: string }) {
           value={form.email}
           onChange={(event) => setForm({ ...form, email: event.target.value })}
           className="field"
-          placeholder="you@email.com"
+          placeholder="eposta@ornek.com"
         />
       </div>
 
       <div>
         <label htmlFor="login-password" className="label">
-          Password
+          Şifre
         </label>
         <div className="relative">
           <input
@@ -68,7 +68,7 @@ export default function LoginForm({ next }: { next?: string }) {
           <button
             type="button"
             onClick={() => setShow((value) => !value)}
-            aria-label={show ? 'Hide password' : 'Show password'}
+            aria-label={show ? 'Şifreyi gizle' : 'Şifreyi göster'}
             className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-beige/60 transition hover:text-gold"
           >
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -86,11 +86,11 @@ export default function LoginForm({ next }: { next?: string }) {
       <button type="submit" disabled={loading} className="btn-gold w-full disabled:opacity-60">
         {loading ? (
           <>
-            <Loader2 size={15} className="animate-spin" /> Signing in
+            <Loader2 size={15} className="animate-spin" /> Giriş yapılıyor
           </>
         ) : (
           <>
-            Sign in <ArrowRight size={15} />
+            Giriş yap <ArrowRight size={15} />
           </>
         )}
       </button>

@@ -35,11 +35,11 @@ export default function CartDrawer() {
     event.preventDefault();
     setError(null);
     if (!form.customerName.trim() || !form.phone.trim()) {
-      setError('Please add your name and a phone number.');
+      setError('Lütfen adınızı ve telefon numaranızı ekleyin.');
       return;
     }
     if (items.length === 0) {
-      setError('Your order is empty.');
+      setError('Siparişiniz boş.');
       return;
     }
     setState('submitting');
@@ -50,37 +50,37 @@ export default function CartDrawer() {
         body: JSON.stringify({ ...form, items }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data?.error ?? 'Order failed');
+      if (!response.ok) throw new Error(data?.error ?? 'Sipariş oluşturulamadı');
       setOrderRef(reference('MK76', data.order.id));
       setState('done');
       clear();
       setForm({ customerName: '', phone: '', email: '', note: '' });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong.');
+      setError(err instanceof Error ? err.message : 'Bir şeyler ters gitti.');
       setState('cart');
     }
   };
 
   return (
-    <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-label="Your order">
+    <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-label="Siparişiniz">
       <button
         type="button"
-        aria-label="Close order panel"
+        aria-label="Sipariş panelini kapat"
         onClick={close}
         className="absolute inset-0 h-full w-full cursor-default bg-ink/80 backdrop-blur-sm"
       />
       <aside className="absolute right-0 top-0 flex h-full w-full max-w-[460px] flex-col border-l border-gold/20 bg-wine shadow-soft">
         <header className="flex items-center justify-between border-b border-gold/15 px-6 py-5">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-gold">Your Order</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-gold">Siparişiniz</p>
             <h2 className="mt-1 font-display text-2xl text-cream">
-              {state === 'done' ? 'Thank you' : `${count} ${count === 1 ? 'item' : 'items'}`}
+              {state === 'done' ? 'Teşekkürler' : `${count} ürün`}
             </h2>
           </div>
           <button
             type="button"
             onClick={close}
-            aria-label="Close"
+            aria-label="Kapat"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/80 transition hover:border-gold/60 hover:text-gold"
           >
             <X size={18} />
@@ -92,27 +92,27 @@ export default function CartDrawer() {
             <span className="flex h-20 w-20 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold">
               <Check size={30} />
             </span>
-            <h3 className="mt-6 font-display text-3xl text-cream">Order received</h3>
+            <h3 className="mt-6 font-display text-3xl text-cream">Siparişiniz alındı</h3>
             <p className="mt-3 text-sm leading-relaxed text-beige">
-              Reference <span className="text-gold">{orderRef}</span>. Our team will call you to
-              confirm and prepare your order.
+              Referans <span className="text-gold">{orderRef}</span>. Ekibimiz siparişinizi
+              onaylamak ve hazırlamak için sizi arayacak.
             </p>
             <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-beige/60">
-              Demo ordering — no payment is taken
+              Demo sipariş — ödeme alınmaz
             </p>
             <button type="button" onClick={close} className="btn-gold mt-8 w-full">
-              Continue exploring
+              Keşfetmeye devam et
             </button>
           </div>
         ) : items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
             <ShoppingBag size={34} className="text-gold/60" />
-            <p className="mt-5 font-display text-2xl text-cream">Your tray is empty</p>
+            <p className="mt-5 font-display text-2xl text-cream">Tepsiniz boş</p>
             <p className="mt-2 text-sm text-beige">
-              Add a signature drink or a plate from the menu to begin.
+              Başlamak için menüden bir imza içecek ya da tabak ekleyin.
             </p>
             <button type="button" onClick={close} className="btn-outline mt-8">
-              Browse the menu
+              Menüye göz at
             </button>
           </div>
         ) : (
@@ -133,7 +133,7 @@ export default function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => remove(item.id)}
-                          aria-label={`Remove ${item.name}`}
+                          aria-label={`${item.name} ürününü kaldır`}
                           className="text-beige/50 transition hover:text-gold"
                         >
                           <Trash2 size={15} />
@@ -144,7 +144,7 @@ export default function CartDrawer() {
                         <div className="flex items-center rounded-full border border-cream/15">
                           <button
                             type="button"
-                            aria-label={`Decrease ${item.name}`}
+                            aria-label={`${item.name} adedini azalt`}
                             onClick={() => setQty(item.id, item.qty - 1)}
                             className="flex h-8 w-8 items-center justify-center text-cream/70 transition hover:text-gold"
                           >
@@ -153,7 +153,7 @@ export default function CartDrawer() {
                           <span className="w-6 text-center text-sm text-cream">{item.qty}</span>
                           <button
                             type="button"
-                            aria-label={`Increase ${item.name}`}
+                            aria-label={`${item.name} adedini artır`}
                             onClick={() => setQty(item.id, item.qty + 1)}
                             className="flex h-8 w-8 items-center justify-center text-cream/70 transition hover:text-gold"
                           >
@@ -170,22 +170,22 @@ export default function CartDrawer() {
               </ul>
 
               <form onSubmit={submit} className="mt-6 space-y-3">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Order details</p>
+                <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Sipariş bilgileri</p>
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     required
                     value={form.customerName}
                     onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-                    placeholder="Full name"
-                    aria-label="Full name"
+                    placeholder="Ad soyad"
+                    aria-label="Ad soyad"
                     className="field"
                   />
                   <input
                     required
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="Phone"
-                    aria-label="Phone"
+                    placeholder="Telefon"
+                    aria-label="Telefon"
                     className="field"
                   />
                 </div>
@@ -193,15 +193,15 @@ export default function CartDrawer() {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="Email (optional)"
-                  aria-label="Email"
+                  placeholder="E-posta (isteğe bağlı)"
+                  aria-label="E-posta"
                   className="field"
                 />
                 <textarea
                   value={form.note}
                   onChange={(e) => setForm({ ...form, note: e.target.value })}
-                  placeholder="Notes for the kitchen (optional)"
-                  aria-label="Order notes"
+                  placeholder="Mutfak için notlar (isteğe bağlı)"
+                  aria-label="Sipariş notları"
                   rows={2}
                   className="field resize-none"
                 />
@@ -216,11 +216,11 @@ export default function CartDrawer() {
 
             <footer className="border-t border-gold/15 px-6 py-5">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-beige">Subtotal</span>
+                <span className="text-beige">Ara toplam</span>
                 <span className="font-display text-2xl text-gold">{formatPrice(subtotal)}</span>
               </div>
               <p className="mt-1 text-[11px] text-beige/60">
-                Demo checkout · pay at the table
+                Demo ödeme · masada ödeyin
               </p>
               <button
                 type="button"
@@ -230,11 +230,11 @@ export default function CartDrawer() {
               >
                 {state === 'submitting' ? (
                   <>
-                    <Loader2 size={15} className="animate-spin" /> Sending
+                    <Loader2 size={15} className="animate-spin" /> Gönderiliyor
                   </>
                 ) : (
                   <>
-                    Place order <ArrowRight size={15} />
+                    Siparişi ver <ArrowRight size={15} />
                   </>
                 )}
               </button>

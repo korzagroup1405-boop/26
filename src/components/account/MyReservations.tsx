@@ -14,10 +14,10 @@ const statusStyles: Record<string, string> = {
 };
 
 const statusLabels: Record<string, string> = {
-  PENDING: 'Awaiting confirmation',
-  CONFIRMED: 'Confirmed',
-  SEATED: 'Seated',
-  CANCELLED: 'Cancelled',
+  PENDING: 'Onay bekliyor',
+  CONFIRMED: 'Onaylandı',
+  SEATED: 'Oturdu',
+  CANCELLED: 'İptal edildi',
 };
 
 export default function MyReservations({ initial }: { initial: Reservation[] }) {
@@ -31,14 +31,14 @@ export default function MyReservations({ initial }: { initial: Reservation[] }) 
     try {
       const response = await fetch(`/api/account/reservations/${id}`, { method: 'PATCH' });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data?.error ?? 'Could not cancel.');
+      if (!response.ok) throw new Error(data?.error ?? 'İptal edilemedi.');
       setReservations((current) =>
         current.map((reservation) =>
           reservation.id === id ? { ...reservation, status: 'CANCELLED' } : reservation,
         ),
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not cancel.');
+      setError(err instanceof Error ? err.message : 'İptal edilemedi.');
     } finally {
       setBusyId(null);
     }
@@ -48,12 +48,12 @@ export default function MyReservations({ initial }: { initial: Reservation[] }) 
     return (
       <div className="rounded-xl2 border border-dashed border-gold/25 p-12 text-center">
         <CalendarDays size={28} className="mx-auto text-gold/60" aria-hidden="true" />
-        <p className="mt-4 font-display text-2xl text-cream">No reservations yet</p>
+        <p className="mt-4 font-display text-2xl text-cream">Henüz rezervasyon yok</p>
         <p className="mt-2 text-sm text-beige">
-          Your evenings at MEKAN 76 will appear here once you book a table.
+          MEKAN 76’daki akşamlarınız, bir masa ayırttığınızda burada görünecek.
         </p>
         <Link href="/reservations" className="btn-gold mt-6">
-          Book a table <ArrowRight size={15} />
+          Masa ayırt <ArrowRight size={15} />
         </Link>
       </div>
     );
@@ -103,21 +103,21 @@ export default function MyReservations({ initial }: { initial: Reservation[] }) 
             <dl className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-beige">
               <div className="flex items-center gap-2">
                 <Clock size={14} className="text-gold/70" aria-hidden="true" />
-                <dt className="sr-only">Time</dt>
+                <dt className="sr-only">Saat</dt>
                 <dd>{reservation.time}</dd>
               </div>
               <div className="flex items-center gap-2">
                 <Users size={14} className="text-gold/70" aria-hidden="true" />
-                <dt className="sr-only">Guests</dt>
+                <dt className="sr-only">Kişi</dt>
                 <dd>
-                  {reservation.guests} {reservation.guests === 1 ? 'guest' : 'guests'}
+                  {reservation.guests} kişi
                 </dd>
               </div>
             </dl>
 
             {reservation.requests && (
               <p className="mt-3 rounded-xl border border-cream/8 bg-ink/40 px-4 py-3 text-sm text-beige">
-                <span className="text-[9px] uppercase tracking-[0.22em] text-gold/60">Note · </span>
+                <span className="text-[9px] uppercase tracking-[0.22em] text-gold/60">Not · </span>
                 {reservation.requests}
               </p>
             )}
@@ -134,7 +134,7 @@ export default function MyReservations({ initial }: { initial: Reservation[] }) 
                 ) : (
                   <X size={13} />
                 )}
-                Cancel reservation
+                Rezervasyonu iptal et
               </button>
             )}
           </article>

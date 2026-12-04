@@ -11,7 +11,7 @@ export default function MenuExplorer({
   items,
   limit,
   note,
-  initialCategory = 'All',
+  initialCategory = 'Tümü',
 }: {
   items: MenuItem[];
   limit?: number;
@@ -22,12 +22,12 @@ export default function MenuExplorer({
   const [query, setQuery] = useState('');
   const { add, lastAdded, setOpen, count } = useCart();
 
-  const categories = ['All', ...CATEGORIES];
+  const categories = ['Tümü', ...CATEGORIES];
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
     const result = items.filter((item) => {
-      const matchesCategory = category === 'All' || item.category === category;
+      const matchesCategory = category === 'Tümü' || item.category === category;
       const matchesQuery =
         !term ||
         item.name.toLowerCase().includes(term) ||
@@ -41,7 +41,7 @@ export default function MenuExplorer({
   const totalMatches = useMemo(() => {
     const term = query.trim().toLowerCase();
     return items.filter((item) => {
-      const matchesCategory = category === 'All' || item.category === category;
+      const matchesCategory = category === 'Tümü' || item.category === category;
       const matchesQuery =
         !term ||
         item.name.toLowerCase().includes(term) ||
@@ -78,8 +78,8 @@ export default function MenuExplorer({
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search dishes, drinks…"
-            aria-label="Search the menu"
+            placeholder="Yemek, içecek arayın…"
+            aria-label="Menüde ara"
             className="field h-11 rounded-full pl-10 pr-4 text-sm"
           />
         </div>
@@ -88,27 +88,27 @@ export default function MenuExplorer({
       <div className="mt-4 flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.18em] text-beige/60">
         <span className="flex items-center gap-2">
           <SlidersHorizontal size={12} className="text-gold/70" />
-          {filtered.length} {filtered.length === 1 ? 'creation' : 'creations'}
-          {limit && totalMatches > filtered.length ? ` of ${totalMatches}` : ''}
+          {filtered.length} ürün
+          {limit && totalMatches > filtered.length ? ` / ${totalMatches}` : ''}
         </span>
         {note && <span className="hidden max-w-md text-right normal-case tracking-normal text-beige/45 sm:block">{note}</span>}
       </div>
 
       {filtered.length === 0 ? (
         <div className="mt-10 rounded-xl2 border border-dashed border-gold/25 p-14 text-center">
-          <p className="font-display text-2xl text-cream">Nothing matches that search</p>
+          <p className="font-display text-2xl text-cream">Aramanızla eşleşen bir şey yok</p>
           <p className="mt-2 text-sm text-beige">
-            Try another category or a different word — our full menu is waiting.
+            Başka bir bölüm ya da farklı bir kelime deneyin — menümüzün tamamı sizi bekliyor.
           </p>
           <button
             type="button"
             onClick={() => {
               setQuery('');
-              setCategory('All');
+              setCategory('Tümü');
             }}
             className="btn-outline mt-6"
           >
-            Reset filters
+            Filtreleri sıfırla
           </button>
         </div>
       ) : (
@@ -167,10 +167,10 @@ export default function MenuExplorer({
                           ? 'border-gold bg-gold text-ink'
                           : 'border-gold/35 text-cream hover:border-gold hover:bg-gold hover:text-ink',
                       )}
-                      aria-label={`Add ${item.name} to your order`}
+                      aria-label={`${item.name} ürününü siparişinize ekleyin`}
                     >
                       {justAdded ? <Check size={13} /> : <Plus size={13} />}
-                      {justAdded ? 'Added' : 'Add'}
+                      {justAdded ? 'Eklendi' : 'Ekle'}
                     </button>
                   </div>
                 </div>
@@ -185,12 +185,12 @@ export default function MenuExplorer({
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           {limit && (
             <Link href="/menu" className="btn-outline w-full sm:w-auto">
-              View the full menu <ArrowRight size={15} />
+              Menünün tamamını gör <ArrowRight size={15} />
             </Link>
           )}
           {count > 0 && (
             <button type="button" onClick={() => setOpen(true)} className="btn-gold w-full sm:w-auto">
-              Review order ({count})
+              Siparişi gözden geçir ({count})
             </button>
           )}
         </div>

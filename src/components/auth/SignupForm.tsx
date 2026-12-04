@@ -15,11 +15,11 @@ export default function SignupForm() {
     event.preventDefault();
     setError(null);
     if (form.password !== form.confirm) {
-      setError('Your passwords do not match.');
+      setError('Şifreleriniz eşleşmiyor.');
       return;
     }
     if (form.password.length < 8) {
-      setError('Your password needs at least 8 characters.');
+      setError('Şifreniz en az 8 karakter olmalı.');
       return;
     }
     setLoading(true);
@@ -30,11 +30,11 @@ export default function SignupForm() {
         body: JSON.stringify(form),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data?.error ?? 'Could not create your account.');
+      if (!response.ok) throw new Error(data?.error ?? 'Hesabınız oluşturulamadı.');
       router.push('/account');
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create your account.');
+      setError(err instanceof Error ? err.message : 'Hesabınız oluşturulamadı.');
       setLoading(false);
     }
   };
@@ -43,7 +43,7 @@ export default function SignupForm() {
     <form onSubmit={submit} className="space-y-4" noValidate>
       <div>
         <label htmlFor="signup-name" className="label">
-          Full name
+          Ad soyad
         </label>
         <input
           id="signup-name"
@@ -52,13 +52,13 @@ export default function SignupForm() {
           value={form.name}
           onChange={(event) => setForm({ ...form, name: event.target.value })}
           className="field"
-          placeholder="Your name"
+          placeholder="Adınız"
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="signup-email" className="label">
-            Email
+            E-posta
           </label>
           <input
             id="signup-email"
@@ -68,12 +68,12 @@ export default function SignupForm() {
             value={form.email}
             onChange={(event) => setForm({ ...form, email: event.target.value })}
             className="field"
-            placeholder="you@email.com"
+            placeholder="eposta@ornek.com"
           />
         </div>
         <div>
           <label htmlFor="signup-phone" className="label">
-            Phone <span className="normal-case tracking-normal text-beige/40">(optional)</span>
+            Telefon <span className="normal-case tracking-normal text-beige/40">(isteğe bağlı)</span>
           </label>
           <input
             id="signup-phone"
@@ -88,7 +88,7 @@ export default function SignupForm() {
       </div>
       <div>
         <label htmlFor="signup-password" className="label">
-          Password
+          Şifre
         </label>
         <div className="relative">
           <input
@@ -99,12 +99,12 @@ export default function SignupForm() {
             value={form.password}
             onChange={(event) => setForm({ ...form, password: event.target.value })}
             className="field pr-12"
-            placeholder="At least 8 characters"
+            placeholder="En az 8 karakter"
           />
           <button
             type="button"
             onClick={() => setShow((value) => !value)}
-            aria-label={show ? 'Hide password' : 'Show password'}
+            aria-label={show ? 'Şifreyi gizle' : 'Şifreyi göster'}
             className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-beige/60 transition hover:text-gold"
           >
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -113,7 +113,7 @@ export default function SignupForm() {
       </div>
       <div>
         <label htmlFor="signup-confirm" className="label">
-          Confirm password
+          Şifreyi doğrula
         </label>
         <input
           id="signup-confirm"
@@ -123,7 +123,7 @@ export default function SignupForm() {
           value={form.confirm}
           onChange={(event) => setForm({ ...form, confirm: event.target.value })}
           className="field"
-          placeholder="Repeat your password"
+          placeholder="Şifrenizi tekrar girin"
         />
       </div>
 
@@ -137,11 +137,11 @@ export default function SignupForm() {
       <button type="submit" disabled={loading} className="btn-gold w-full disabled:opacity-60">
         {loading ? (
           <>
-            <Loader2 size={15} className="animate-spin" /> Creating account
+            <Loader2 size={15} className="animate-spin" /> Hesap oluşturuluyor
           </>
         ) : (
           <>
-            Create account <ArrowRight size={15} />
+            Hesap oluştur <ArrowRight size={15} />
           </>
         )}
       </button>

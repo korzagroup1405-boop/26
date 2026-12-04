@@ -1,10 +1,11 @@
 export const CATEGORIES = [
-  'Signature Drinks',
-  'Coffee',
-  'Fresh Juices',
-  'Desserts',
-  'Main Courses',
-  'Appetizers',
+  'Nargile',
+  'İmza Kokteyller',
+  'Kahve',
+  'Taze Meyve Suları',
+  'Tatlılar',
+  'Ana Yemekler',
+  'Başlangıçlar',
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];

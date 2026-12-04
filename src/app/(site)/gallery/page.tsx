@@ -5,9 +5,9 @@ import { Section } from '@/components/Section';
 import { getGallery } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Gallery',
+  title: 'Galeri',
   description:
-    'Inside MEKAN 76 KAFE NARGILE — the amber salon, the brass bar, the terrace and the ember of a slow evening.',
+    'MEKAN 76 KAFE NARGILE’nin içinden — kehribar salon, pirinç bar, teras ve ağır ağır geçen bir akşamın közü.',
 };
 
 export default async function GalleryPage() {
@@ -16,13 +16,13 @@ export default async function GalleryPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Gallery"
+        eyebrow="Galeri"
         title={
           <>
-            The rooms, <span className="italic text-gold">after dark</span>
+            Salonlar, <span className="italic text-gold">karanlık bastıktan sonra</span>
           </>
         }
-        description="Velvet, copper and candlelight. Click any frame to open it fullscreen — use the arrow keys to move through the evening."
+        description="Kadife, bakır ve mum ışığı. Herhangi bir kareye tıklayarak tam ekran açın — akşamda ilerlemek için ok tuşlarını kullanın."
       />
       <Section className="pt-12 sm:pt-16">
         <div className="container-x">

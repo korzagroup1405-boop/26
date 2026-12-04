@@ -38,7 +38,7 @@ export default function Hero({ content, image }: { content: Content; image: stri
         >
           <img
             src={image}
-            alt="The candlelit dining room of MEKAN 76 KAFE NARGILE at dusk"
+            alt="Alacakaranlıkta MEKAN 76 KAFE NARGILE’nin mum ışıklı salonu"
             className="h-full w-full animate-kenburns object-cover object-center"
             fetchPriority="high"
           />
@@ -80,17 +80,17 @@ export default function Hero({ content, image }: { content: Content; image: stri
           >
             <Magnetic>
               <Link href="/menu" className="btn-gold w-full sm:w-auto">
-                Explore Menu <ArrowRight size={15} />
+                Menüyü Keşfet <ArrowRight size={15} />
               </Link>
             </Magnetic>
             <Magnetic>
               <Link href="/menu#menu-grid" className="btn-outline w-full sm:w-auto">
-                Order Food
+                Sipariş Ver
               </Link>
             </Magnetic>
             <Magnetic>
               <Link href="/reservations" className="btn-outline w-full sm:w-auto">
-                Book a Table
+                Masa Ayırt
               </Link>
             </Magnetic>
           </div>
@@ -105,19 +105,19 @@ export default function Hero({ content, image }: { content: Content; image: stri
         <div className="container-x">
           <div className="flex flex-col items-center gap-5 border-t border-gold/15 py-5 sm:flex-row sm:justify-between">
             <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.22em] text-beige/70">
-              <li>Charcoal Grill</li>
+              <li>Köz Izgara</li>
               <li aria-hidden="true" className="text-gold/60">◆</li>
-              <li>Hand-poured Coffee</li>
+              <li>Elde Demlenen Kahve</li>
               <li aria-hidden="true" className="text-gold/60">◆</li>
-              <li>Premium Shisha</li>
+              <li>Premium Nargile</li>
               <li aria-hidden="true" className="text-gold/60">◆</li>
-              <li>Live Oud</li>
+              <li>Canlı Ud</li>
             </ul>
             <a
               href="#menu-preview"
               className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-cream/70 transition hover:text-gold"
             >
-              Scroll to explore
+              Keşfetmek için kaydırın
               <ArrowDown size={13} className="transition group-hover:translate-y-1" />
             </a>
           </div>

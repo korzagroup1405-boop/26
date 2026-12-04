@@ -6,9 +6,9 @@ import { getContent } from '@/lib/content';
 import { getMenuItems, LOUNGE_IMAGE } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Menu',
+  title: 'Menü',
   description:
-    'Explore the MEKAN 76 KAFE NARGILE menu — signature drinks, coffee, fresh juices, desserts, main courses and appetizers.',
+    'MEKAN 76 KAFE NARGILE menüsünü keşfedin — nargile çeşitleri, imza kokteyller, kahve, taze meyve suları, tatlılar, ana yemekler ve başlangıçlar.',
 };
 
 export default async function MenuPage() {
@@ -17,13 +17,13 @@ export default async function MenuPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Kitchen & Bar"
+        eyebrow="Mutfak & Bar"
         title={
           <>
-            Six chapters of <span className="italic text-gold">smoke and gold</span>
+            Duman ve altının <span className="italic text-gold">yedi bölümü</span>
           </>
         }
-        description="Charcoal-grilled mains, slow mezze, cardamom coffee and cocktails built around ember, citrus and spice. Filter by chapter, search for a craving, and build your tray."
+        description="Közde pişen ana yemekler, ağır ağır hazırlanan mezeler, kakuleli kahve ve köz, narenciye ve baharat üzerine kurulu kokteyller. Bölüme göre filtreleyin, canınızın çektiğini arayın ve tepsinizi oluşturun."
         image={LOUNGE_IMAGE}
       />
 
@@ -36,9 +36,9 @@ export default async function MenuPage() {
       <Section tone="wine" className="py-16 sm:py-20">
         <div className="container-x grid gap-8 sm:grid-cols-3">
           {[
-            ['01', 'Build your tray', 'Add dishes and drinks to your order as you browse.'],
-            ['02', 'Place the order', 'Leave a name and number — no payment is taken online.'],
-            ['03', 'We take it from here', 'Our team confirms by phone and prepares everything to order.'],
+            ['01', 'Tepsinizi oluşturun', 'Gezinirken yemekleri ve içecekleri siparişinize ekleyin.'],
+            ['02', 'Siparişi verin', 'Adınızı ve numaranızı bırakın — çevrimiçi ödeme alınmaz.'],
+            ['03', 'Gerisini biz hallederiz', 'Ekibimiz telefonla onaylar ve her şeyi siparişinize göre hazırlar.'],
           ].map(([step, title, copy]) => (
             <div key={step} className="flex gap-4">
               <span className="font-display text-3xl text-gold/40">{step}</span>

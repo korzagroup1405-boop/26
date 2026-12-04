@@ -72,7 +72,7 @@ export default function Logo({
   return (
     <Link
       href={href ?? '/'}
-      aria-label="MEKAN 76 KAFE NARGILE — home"
+      aria-label="MEKAN 76 KAFE NARGILE — ana sayfa"
       className="group inline-flex transition-opacity duration-300 hover:opacity-90"
     >
       {content}

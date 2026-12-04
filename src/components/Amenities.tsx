@@ -3,32 +3,32 @@ import Reveal from './Reveal';
 
 export const AMENITIES = [
   {
-    title: 'Outdoor Seating',
+    title: 'Teras & Bahçe',
     description:
-      'A candlelit terrace under vine and string light — open from the first coffee to the last ember.',
+      'Asma dalları ve ışık zincirleri altında mum ışıklı bir teras — ilk kahveden son köze kadar açık.',
     Icon: Umbrella,
-    note: 'Garden & terrace',
+    note: 'Bahçe & teras',
   },
   {
     title: 'Premium Bar',
     description:
-      'Small-batch spirits, house infusions and a bartender who remembers exactly how you take it.',
+      'Küçük seri içkiler, ev yapımı infüzyonlar ve nasıl sevdiğinizi tam olarak hatırlayan bir barmen.',
     Icon: Martini,
-    note: '48 labels',
+    note: '48 marka',
   },
   {
-    title: 'Live Music',
+    title: 'Canlı Müzik',
     description:
-      'Oud, percussion and jazz trios drift through the salon from Thursday to Saturday, from 21:00.',
+      'Ud, perküsyon ve caz trioları perşembeden cumartesiye 21:00’den itibaren salonda dolaşır.',
     Icon: Music4,
-    note: 'Thu – Sat',
+    note: 'Perş – Cmt',
   },
   {
-    title: 'Valet Parking',
+    title: 'Vale Hizmeti',
     description:
-      'Hand your keys to the door and step straight into the evening. Complimentary for dinner guests.',
+      'Anahtarlarınızı kapıda bırakın ve doğrudan akşama adım atın. Akşam yemeği misafirlerimize ücretsizdir.',
     Icon: CarFront,
-    note: 'Complimentary',
+    note: 'Ücretsiz',
   },
 ];
 

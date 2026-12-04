@@ -44,7 +44,7 @@ export default function GalleryGrid({
   if (images.length === 0) {
     return (
       <p className="rounded-xl2 border border-dashed border-gold/25 p-12 text-center text-sm text-beige">
-        The gallery is being curated. Please check back soon.
+        Galeri hazırlanıyor. Lütfen kısa süre sonra tekrar bakın.
       </p>
     );
   }
@@ -64,7 +64,7 @@ export default function GalleryGrid({
             type="button"
             onClick={() => setActive(index)}
             className="group relative block aspect-[4/3] overflow-hidden rounded-xl2 border border-gold/12 text-left transition-colors duration-500 hover:border-gold/40"
-            aria-label={`Open ${image.title} in fullscreen`}
+            aria-label={`${image.title} görselini tam ekran aç`}
           >
             <img
               src={image.image}
@@ -93,12 +93,12 @@ export default function GalleryGrid({
           className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-md sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label={`${images[active].title} — fullscreen gallery`}
+          aria-label={`${images[active].title} — tam ekran galeri`}
         >
           <button
             type="button"
             onClick={close}
-            aria-label="Close fullscreen gallery"
+            aria-label="Tam ekran galeriyi kapat"
             className="absolute inset-0 h-full w-full cursor-zoom-out"
           />
           <div className="relative z-10 w-full max-w-5xl">
@@ -118,7 +118,7 @@ export default function GalleryGrid({
                 <button
                   type="button"
                   onClick={prev}
-                  aria-label="Previous image"
+                  aria-label="Önceki görsel"
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream transition hover:border-gold hover:text-gold"
                 >
                   <ChevronLeft size={18} />
@@ -129,7 +129,7 @@ export default function GalleryGrid({
                 <button
                   type="button"
                   onClick={next}
-                  aria-label="Next image"
+                  aria-label="Sonraki görsel"
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream transition hover:border-gold hover:text-gold"
                 >
                   <ChevronRight size={18} />
@@ -137,7 +137,7 @@ export default function GalleryGrid({
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="Close"
+                  aria-label="Kapat"
                   className="ml-2 flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-gold/10 text-gold transition hover:bg-gold hover:text-ink"
                 >
                   <X size={18} />
