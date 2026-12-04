@@ -8,7 +8,7 @@ import { formatPrice, reference } from '@/lib/format';
 type CheckoutState = 'cart' | 'submitting' | 'done';
 
 export default function CartDrawer() {
-  const { items, open, setOpen, remove, setQty, subtotal, clear, count } = useCart();
+  const { items, open, setOpen, remove, setQty, subtotal, clear, count, tableNo } = useCart();
   const [state, setState] = useState<CheckoutState>('cart');
   const [orderRef, setOrderRef] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +47,7 @@ export default function CartDrawer() {
       const response = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, items }),
+        body: JSON.stringify({ ...form, items, tableNo }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data?.error ?? 'Sipariş oluşturulamadı');
@@ -72,7 +72,9 @@ export default function CartDrawer() {
       <aside className="absolute right-0 top-0 flex h-full w-full max-w-[460px] flex-col border-l border-gold/20 bg-wine shadow-soft">
         <header className="flex items-center justify-between border-b border-gold/15 px-6 py-5">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-gold">Siparişiniz</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-gold">
+              Siparişiniz{tableNo ? ` · Masa ${tableNo}` : ''}
+            </p>
             <h2 className="mt-1 font-display text-2xl text-cream">
               {state === 'done' ? 'Teşekkürler' : `${count} ürün`}
             </h2>
@@ -94,8 +96,9 @@ export default function CartDrawer() {
             </span>
             <h3 className="mt-6 font-display text-3xl text-cream">Siparişiniz alındı</h3>
             <p className="mt-3 text-sm leading-relaxed text-beige">
-              Referans <span className="text-gold">{orderRef}</span>. Ekibimiz siparişinizi
-              onaylamak ve hazırlamak için sizi arayacak.
+              Referans <span className="text-gold">{orderRef}</span>
+              {tableNo ? ` · Masa ${tableNo}` : ''}. Ekibimiz siparişinizi onaylamak ve hazırlamak
+              için sizi arayacak.
             </p>
             <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-beige/60">
               Demo sipariş — ödeme alınmaz
@@ -220,7 +223,7 @@ export default function CartDrawer() {
                 <span className="font-display text-2xl text-gold">{formatPrice(subtotal)}</span>
               </div>
               <p className="mt-1 text-[11px] text-beige/60">
-                Demo ödeme · masada ödeyin
+                {tableNo ? `Masa ${tableNo} · masada ödeyin` : 'Demo ödeme · masada ödeyin'}
               </p>
               <button
                 type="button"

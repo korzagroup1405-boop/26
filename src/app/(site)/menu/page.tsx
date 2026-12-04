@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import MenuExplorer from '@/components/MenuExplorer';
+import TableBanner from '@/components/TableBanner';
 import { Section } from '@/components/Section';
 import { getContent } from '@/lib/content';
 import { getMenuItems, LOUNGE_IMAGE } from '@/lib/data';
@@ -11,8 +12,17 @@ export const metadata: Metadata = {
     'MEKAN 76 KAFE NARGILE menüsünü keşfedin — nargile çeşitleri, imza kokteyller, kahve, taze meyve suları, tatlılar, ana yemekler ve başlangıçlar.',
 };
 
-export default async function MenuPage() {
+export default async function MenuPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ masa?: string | string[] }>;
+}) {
   const [items, content] = await Promise.all([getMenuItems(), getContent()]);
+  const params = await searchParams;
+  const rawTable = Array.isArray(params.masa) ? params.masa[0] : params.masa;
+  const parsedTable = Number(rawTable);
+  const tableNo =
+    Number.isInteger(parsedTable) && parsedTable > 0 && parsedTable <= 999 ? parsedTable : null;
 
   return (
     <>
@@ -29,6 +39,11 @@ export default async function MenuPage() {
 
       <Section className="pt-14 sm:pt-16">
         <div className="container-x">
+          {tableNo && (
+            <div className="mb-6">
+              <TableBanner tableNo={tableNo} />
+            </div>
+          )}
           <MenuExplorer items={items} note={content.menu_note} />
         </div>
       </Section>

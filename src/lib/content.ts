@@ -24,6 +24,7 @@ export const CONTENT_DEFAULTS: Record<string, string> = {
   reservation_note:
     'Masalar rezervasyon saatinden 20 dakika sonrasına kadar tutulur. 8 kişiden kalabalık gruplar için lütfen bizi doğrudan arayın.',
   menu_note: 'Fiyatlar örnek amaçlıdır — yönetim panelinden düzenlenebilir.',
+  table_count: '20',
 };
 
 export type Content = Record<string, string>;

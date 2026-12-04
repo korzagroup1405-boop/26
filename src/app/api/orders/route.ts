@@ -9,6 +9,11 @@ export async function POST(request: Request) {
     const phone = String(body.phone ?? '').trim();
     const email = String(body.email ?? '').trim() || null;
     const note = String(body.note ?? '').trim() || null;
+    const requestedTable = Number(body.tableNo);
+    const tableNo =
+      Number.isInteger(requestedTable) && requestedTable > 0 && requestedTable <= 999
+        ? requestedTable
+        : null;
     const rawItems: { id?: unknown; qty?: unknown }[] = Array.isArray(body.items)
       ? body.items
       : [];
@@ -71,10 +76,18 @@ export async function POST(request: Request) {
 
     const session = await getSession();
     const order = await one<{ id: number; total: string; status: string }>(
-      `INSERT INTO orders (customer_name, phone, email, items, total, note)
-       VALUES ($1, $2, $3, $4::jsonb, $5, $6)
+      `INSERT INTO orders (customer_name, phone, email, items, total, note, table_no)
+       VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7)
        RETURNING id, total, status`,
-      [customerName, phone, email ?? session?.email ?? null, JSON.stringify(items), total, note],
+      [
+        customerName,
+        phone,
+        email ?? session?.email ?? null,
+        JSON.stringify(items),
+        total,
+        note,
+        tableNo,
+      ],
     );
 
     return NextResponse.json({ order }, { status: 201 });

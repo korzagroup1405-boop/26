@@ -75,6 +75,7 @@ export default function OrdersTab() {
                         </span>
                       </span>
                       <span className="block truncate text-xs text-beige/70">
+                        {order.table_no ? `Table ${order.table_no} · ` : ''}
                         {totalQty} items · {order.phone} · {formatDateTime(order.created_at)}
                       </span>
                     </span>

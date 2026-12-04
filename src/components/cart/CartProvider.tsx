@@ -29,15 +29,19 @@ type CartContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
   lastAdded: number | null;
+  tableNo: number | null;
+  setTableNo: (tableNo: number | null) => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = 'mkn_cart_v1';
+const TABLE_KEY = 'mkn_table_v1';
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [open, setOpen] = useState(false);
   const [lastAdded, setLastAdded] = useState<number | null>(null);
+  const [tableNo, setTableNoState] = useState<number | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -47,6 +51,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) setItems(parsed);
       }
+      const storedTable = Number(window.localStorage.getItem(TABLE_KEY));
+      if (Number.isInteger(storedTable) && storedTable > 0) setTableNoState(storedTable);
     } catch {
       /* ignore malformed storage */
     }
@@ -61,6 +67,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
       /* storage may be unavailable */
     }
   }, [items, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      if (tableNo) window.localStorage.setItem(TABLE_KEY, String(tableNo));
+      else window.localStorage.removeItem(TABLE_KEY);
+    } catch {
+      /* storage may be unavailable */
+    }
+  }, [tableNo, hydrated]);
 
   useEffect(() => {
     if (!open) return;
@@ -103,11 +119,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clear = useCallback(() => setItems([]), []);
 
+  const setTableNo = useCallback((value: number | null) => setTableNoState(value), []);
+
   const value = useMemo<CartContextValue>(() => {
     const count = items.reduce((sum, item) => sum + item.qty, 0);
     const subtotal = items.reduce((sum, item) => sum + item.qty * item.price, 0);
-    return { items, add, remove, setQty, clear, count, subtotal, open, setOpen, lastAdded };
-  }, [items, add, remove, setQty, clear, open, lastAdded]);
+    return {
+      items,
+      add,
+      remove,
+      setQty,
+      clear,
+      count,
+      subtotal,
+      open,
+      setOpen,
+      lastAdded,
+      tableNo,
+      setTableNo,
+    };
+  }, [items, add, remove, setQty, clear, open, lastAdded, tableNo, setTableNo]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

@@ -10,6 +10,7 @@ import {
   Images,
   Users,
   ShoppingBag,
+  QrCode,
   FileText,
   LogOut,
   ExternalLink,
@@ -21,6 +22,7 @@ import GalleryTab from './GalleryTab';
 import ReservationsTab from './ReservationsTab';
 import CustomersTab from './CustomersTab';
 import OrdersTab from './OrdersTab';
+import TablesTab from './TablesTab';
 import ContentTab from './ContentTab';
 import { api } from './api';
 import { EmptyState, Panel, Spinner, StatusPill } from './ui';
@@ -32,6 +34,7 @@ const TABS = [
   { id: 'menu', label: 'Menu', Icon: UtensilsCrossed },
   { id: 'gallery', label: 'Gallery', Icon: Images },
   { id: 'orders', label: 'Orders', Icon: ShoppingBag },
+  { id: 'tables', label: 'Tables', Icon: QrCode },
   { id: 'customers', label: 'Customers', Icon: Users },
   { id: 'content', label: 'Content', Icon: FileText },
 ] as const;
@@ -201,6 +204,7 @@ export default function AdminDashboard({
             {tab === 'menu' && <MenuTab />}
             {tab === 'gallery' && <GalleryTab />}
             {tab === 'orders' && <OrdersTab />}
+            {tab === 'tables' && <TablesTab />}
             {tab === 'customers' && <CustomersTab currentUserId={user.id} />}
             {tab === 'content' && <ContentTab />}
           </main>

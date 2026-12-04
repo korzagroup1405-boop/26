@@ -54,6 +54,7 @@ export type Order = {
   items: { id: number; name: string; price: number; qty: number }[];
   total: string;
   note: string | null;
+  table_no: number | null;
   status: string;
   created_at: string;
 };
